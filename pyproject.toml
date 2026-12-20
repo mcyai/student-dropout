@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "student-dropout"
+version = "0.1.0"
+description = "Student dropout detection integrated with PostgreSQL"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]==3.3.10",
+    "pandas==3.1.2",
+    "scikit-learn==1.10.0",
+    "joblib==1.6.0",
+    "streamlit==1.68.0",
+    "altair==6.4.0",
+    "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
